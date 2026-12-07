@@ -18,7 +18,7 @@ export default function About() {
     <section className="section" id="about" aria-labelledby="about-title">
       <div className="container about">
         <Reveal className="about__visual">
-          <div className="about__frame">
+          <div className="about__frame" data-tilt="12">
             {photoSrc ? (
               <img src={photoSrc} alt={`${CONTACT.name}, web & app developer`} width="480" height="560" />
             ) : (

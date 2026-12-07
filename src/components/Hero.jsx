@@ -1,6 +1,7 @@
 import React from "react";
 import {ArrowRight, CalendarCheck, Calculator, Eye, Star} from "lucide-react";
 import WhatsAppIcon from "./WhatsAppIcon";
+import {CountUp, Words} from "../hooks/useFx";
 
 export default function Hero() {
   return (
@@ -20,8 +21,14 @@ export default function Hero() {
           </p>
 
           <h1 className="hero__title">
-            Turn Google searches into{" "}
-            <span className="gradient-text">paying customers.</span>
+            <Words text="Turn Google searches into" />
+            {["paying", "customers."].map((word, i) => (
+              <React.Fragment key={word}>
+                <span className="w" style={{"--i": 5 + i}}>
+                  <span className="gradient-text">{word}</span>
+                </span>{" "}
+              </React.Fragment>
+            ))}
           </h1>
 
           <p className="hero__lead">
@@ -32,8 +39,10 @@ export default function Hero() {
 
           <ul className="hero__chips" aria-label="Services">
             {["Websites", "Mobile apps", "Software", "SEO", "Google & FB ads", "Logo & banners", "Social media", "Printing & merch"].map(
-              chip => (
-                <li key={chip}>{chip}</li>
+              (chip, i) => (
+                <li key={chip} style={{"--i": i}}>
+                  {chip}
+                </li>
               )
             )}
           </ul>
@@ -51,15 +60,21 @@ export default function Hero() {
 
           <ul className="hero__stats">
             <li>
-              <strong>7 days</strong>
+              <strong>
+                <CountUp to={7} delay={1300} /> days
+              </strong>
               <span>to go live*</span>
             </li>
             <li>
-              <strong>100%</strong>
+              <strong>
+                <CountUp to={100} delay={1300} />%
+              </strong>
               <span>mobile-friendly</span>
             </li>
             <li>
-              <strong>24 hr</strong>
+              <strong>
+                <CountUp to={24} delay={1300} /> hr
+              </strong>
               <span>quote reply</span>
             </li>
           </ul>
@@ -67,7 +82,7 @@ export default function Hero() {
         </div>
 
         {/* Product-style mock of a client site with live notifications */}
-        <div className="hero__visual" aria-hidden="true">
+        <div className="hero__visual" aria-hidden="true" data-tilt="10">
           <div className="browser">
             <div className="browser__bar">
               <span />

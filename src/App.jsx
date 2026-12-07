@@ -17,13 +17,16 @@ import Contact from "./components/Contact";
 import CtaBanner from "./components/CtaBanner";
 import Footer from "./components/Footer";
 import WhatsAppFab from "./components/WhatsAppFab";
+import {FxLayers, useFx} from "./hooks/useFx";
 
 export default function App() {
+  useFx();
   // Filled by the cost calculator so the quote form starts with the estimate.
   const [prefill, setPrefill] = useState(null);
 
   return (
     <>
+      <FxLayers />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
