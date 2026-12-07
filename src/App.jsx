@@ -6,6 +6,7 @@ import Services from "./components/Services";
 import Plans from "./components/Plans";
 import Calculator from "./components/Calculator";
 import DemoBuilder from "./components/DemoBuilder";
+import Software from "./components/Software";
 import Work from "./components/Work";
 import ClientReviews from "./components/ClientReviews";
 import About from "./components/About";
@@ -34,6 +35,7 @@ export default function App() {
         <DemoBuilder />
         <Plans />
         <Calculator onGetQuote={setPrefill} />
+        <Software />
         <Work />
         <ClientReviews />
         <About />

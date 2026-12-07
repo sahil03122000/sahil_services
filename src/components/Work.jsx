@@ -24,14 +24,6 @@ const sites = [
   }
 ];
 
-const zicloPoints = [
-  "Customer, worker, manager & admin logins",
-  "Multi-step booking with date, time & location",
-  "Razorpay online payments",
-  "OTP login & push notifications",
-  "Live map of field staff"
-];
-
 export default function Work() {
   return (
     <section className="section section--tint" id="work" aria-labelledby="work-title">
@@ -39,7 +31,7 @@ export default function Work() {
         <Reveal className="section-head">
           <p className="eyebrow">Recent work</p>
           <h2 id="work-title" className="section-title">
-            Projects <em>built for clients</em>
+            Websites <em>built for clients</em>
           </h2>
         </Reveal>
 
@@ -81,35 +73,10 @@ export default function Work() {
               </div>
             </Reveal>
           ))}
-
-          <Reveal as="article" className="work-card work-card--app">
-            <div className="work-card__phone">
-              <img
-                src={asset("ziclo-1.png")}
-                alt="Ziclo app start screen"
-                loading="lazy"
-                width="360"
-                height="700"
-              />
-            </div>
-            <div className="work-card__body">
-              <p className="work-card__kind">Client project · Mobile app</p>
-              <h3>Ziclo</h3>
-              <p className="work-card__status">In development</p>
-              <p>
-                An Android &amp; iPhone app I am building for a client, for booking
-                solar and AC services. The planned features include:
-              </p>
-              <ul className="checks">
-                {zicloPoints.map(point => (
-                  <li key={point}>
-                    <Check size={16} strokeWidth={3} aria-hidden="true" /> {point}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
         </div>
+        <p className="work-more">
+          The Ziclo app and my other software are in the <a href="#software">Software</a> section above.
+        </p>
       </div>
     </section>
   );

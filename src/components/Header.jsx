@@ -6,6 +6,7 @@ const links = [
   {href: "#demo", label: "Free demo"},
   {href: "#plans", label: "Plans"},
   {href: "#pricing", label: "Calculator"},
+  {href: "#software", label: "Software"},
   {href: "#work", label: "Work"},
   {href: "#about", label: "About"},
   {href: "#faq", label: "FAQ"}
