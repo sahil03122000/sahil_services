@@ -15,6 +15,7 @@ export default function Footer() {
         <nav className="footer__links" aria-label="Footer">
           <a href="#services">Services</a>
           <a href="#pricing">Price calculator</a>
+          <a href="#demo">Free demo</a>
           <a href="#work">Work</a>
           <a href={CONTACT.portfolio} target="_blank" rel="noopener noreferrer">Developer portfolio</a>
           <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>

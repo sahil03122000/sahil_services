@@ -2,14 +2,12 @@ import React, {useEffect, useState} from "react";
 import {Menu, X} from "lucide-react";
 
 const links = [
-  {href: "#services", label: "Services"},
-  {href: "#demo", label: "Free demo"},
-  {href: "#plans", label: "Plans"},
-  {href: "#pricing", label: "Calculator"},
-  {href: "#software", label: "Software"},
   {href: "#work", label: "Work"},
+  {href: "#services", label: "Services"},
+  {href: "#software", label: "Software"},
+  {href: "#plans", label: "Pricing"},
   {href: "#about", label: "About"},
-  {href: "#faq", label: "FAQ"}
+  {href: "#demo", label: "Free demo"}
 ];
 
 export default function Header() {
@@ -56,7 +54,7 @@ export default function Header() {
 
         <div className="header__actions">
           <a href="#contact" className="btn btn--primary btn--sm header__cta">
-            Get free quote
+            Get a free quote
           </a>
           <button
             type="button"

@@ -1,149 +1,95 @@
 import React from "react";
-import {ArrowRight, CalendarCheck, Calculator, Eye, Star} from "lucide-react";
+import {ArrowRight, ArrowUpRight, Star} from "lucide-react";
 import WhatsAppIcon from "./WhatsAppIcon";
-import {CountUp, Words} from "../hooks/useFx";
+import {CountUp} from "../hooks/useFx";
+import {whatsappUrl} from "../config";
+
+const asset = name => `${import.meta.env.BASE_URL}assets/${name}`;
 
 export default function Hero() {
   return (
-    <section className="hero" id="top">
-      <div className="hero__bg" aria-hidden="true">
-        <span className="blob blob--1" />
-        <span className="blob blob--2" />
-        <span className="blob blob--3" />
-        <span className="hero__grid" />
-      </div>
-
-      <div className="container hero__inner">
-        <div className="hero__copy">
-          <p className="badge">
-            <span className="badge__dot" aria-hidden="true" />
-            Taking new projects this month
+    <section className="hx" id="top">
+      <div className="container hx__inner">
+        <div className="hx__copy">
+          <p className="hx__pill">
+            <span className="hx__dot" aria-hidden="true" />
+            Taking new projects · Gurgaon &amp; Haryana
           </p>
 
-          <h1 className="hero__title">
-            <Words text="Turn Google searches into" />
-            {["paying", "customers."].map((word, i) => (
-              <React.Fragment key={word}>
-                <span className="w" style={{"--i": 5 + i}}>
-                  <span className="gradient-text">{word}</span>
-                </span>{" "}
-              </React.Fragment>
-            ))}
+          <h1 className="hx__title">
+            Websites &amp; apps that bring you <span>more customers.</span>
           </h1>
 
-          <p className="hero__lead">
-            Websites, apps, SEO, ads and branding for clinics, CA firms, coaching
-            centres, travel agencies and local businesses — everything you need
-            to get found online and win more customers, from one person.
+          <p className="hx__lead">
+            I'm Sahil, a software engineer who builds websites, apps and Google
+            presence for local businesses. You talk to me directly, from the
+            first call to launch day.
           </p>
 
-          <ul className="hero__chips" aria-label="Services">
-            {["Websites", "Mobile apps", "Software", "SEO", "Google & FB ads", "Logo & banners", "Social media", "Printing & merch"].map(
-              (chip, i) => (
-                <li key={chip} style={{"--i": i}}>
-                  {chip}
-                </li>
-              )
-            )}
-          </ul>
-
-          <div className="hero__actions">
-            <a className="btn btn--primary btn--lg" href="#demo">
-              <Eye size={20} aria-hidden="true" />
-              See your website demo
+          <div className="hx__actions">
+            <a className="btn btn--primary btn--lg" href="#work">
+              See my work <ArrowRight size={18} aria-hidden="true" />
             </a>
-            <a className="btn btn--glass btn--lg" href="#pricing">
-              <Calculator size={20} aria-hidden="true" />
-              Check your price
+            <a
+              className="btn btn--outline btn--lg"
+              href={whatsappUrl("Hi Sahil, I'd like to discuss a website for my business.")}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <WhatsAppIcon size={18} /> WhatsApp me
             </a>
           </div>
 
-          <ul className="hero__stats">
+          <p className="hx__links">
+            <a href="#demo">
+              See a free demo of your website <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+            <a href="#pricing">
+              Check your price <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          </p>
+
+          <ul className="hx__stats">
             <li>
-              <strong>
-                <CountUp to={7} delay={1300} /> days
-              </strong>
-              <span>to go live*</span>
+              <b><CountUp to={3} delay={300} /></b>
+              <span>client websites live</span>
             </li>
             <li>
-              <strong>
-                <CountUp to={100} delay={1300} />%
-              </strong>
-              <span>mobile-friendly</span>
+              <b><CountUp to={4} delay={300} /></b>
+              <span>software products built</span>
             </li>
             <li>
-              <strong>
-                <CountUp to={24} delay={1300} /> hr
-              </strong>
-              <span>quote reply</span>
+              <b><CountUp to={24} delay={300} /> hr</b>
+              <span>reply on WhatsApp</span>
             </li>
           </ul>
-          <p className="hero__footnote">*for a standard business website</p>
         </div>
 
-        {/* Product-style mock of a client site with live notifications */}
-        <div className="hero__visual" aria-hidden="true" data-tilt="10">
-          <div className="browser">
-            <div className="browser__bar">
-              <span />
-              <span />
-              <span />
-              <div className="browser__url">yourclinic.in</div>
-            </div>
-            <div className="browser__body">
-              <div className="site-mock__nav">
-                <b>CityCare Clinic</b>
-                <i />
-                <i />
-                <i />
-              </div>
-              <div className="site-mock__hero">
-                <div>
-                  <span className="site-mock__h" />
-                  <span className="site-mock__h site-mock__h--short" />
-                  <span className="site-mock__p" />
-                  <span className="site-mock__btn">
-                    Book appointment <ArrowRight size={12} />
-                  </span>
-                </div>
-                <div className="site-mock__img" />
-              </div>
-              <div className="site-mock__cards">
-                <span />
-                <span />
-                <span />
-              </div>
-            </div>
-          </div>
-
-          <div className="float-card float-card--a">
-            <span className="float-card__icon float-card__icon--green">
-              <WhatsAppIcon size={16} />
+        {/* Real projects, not a mock-up */}
+        <div className="hx__visual" aria-label="Some of my recent work">
+          <figure className="hx-shot hx-shot--back">
+            <span className="hx-shot__bar" aria-hidden="true"><i /><i /><i /><em>mahavarsamajateli.in</em></span>
+            <img src={asset("mahavar-samaj.jpg")} alt="Mahawar Samaj Ateli website" width="960" height="448" />
+          </figure>
+          <figure className="hx-shot hx-shot--main">
+            <span className="hx-shot__bar" aria-hidden="true"><i /><i /><i /><em>hmraca.in</em></span>
+            <img src={asset("hmra.jpg")} alt="HMR & Associates website" width="960" height="448" />
+          </figure>
+          <figure className="hx-shot hx-shot--side">
+            <span className="hx-shot__bar" aria-hidden="true"><i /><i /><i /><em>ziclo.in</em></span>
+            <img src={asset("ziclo-site.jpg")} alt="Ziclo website" width="800" height="374" />
+          </figure>
+          <figure className="hx-phone">
+            <img src={asset("software/photodundo-home.jpg")} alt="PhotoDundo app on a phone" width="480" height="1052" />
+          </figure>
+          <div className="hx-review">
+            <span className="hx-review__stars" aria-label="5 stars">
+              {[0, 1, 2, 3, 4].map(i => (
+                <Star key={i} size={14} fill="currentColor" aria-hidden="true" />
+              ))}
             </span>
-            <div>
-              <b>New enquiry</b>
-              <small>“Do you have slots today?”</small>
-            </div>
-          </div>
-
-          <div className="float-card float-card--b">
-            <span className="float-card__icon float-card__icon--violet">
-              <CalendarCheck size={16} />
-            </span>
-            <div>
-              <b>Appointment booked</b>
-              <small>Today · 5:30 PM</small>
-            </div>
-          </div>
-
-          <div className="float-card float-card--c">
-            <span className="float-card__icon float-card__icon--orange">
-              <Star size={16} fill="currentColor" />
-            </span>
-            <div>
-              <b>New Google review</b>
-              <small>“Booking online was so easy!”</small>
-            </div>
+            <p>“Beautifully and on time.”</p>
+            <small>Jitesh Gupta · Mahawar Samaj</small>
           </div>
         </div>
       </div>

@@ -164,7 +164,8 @@ export default function Calculator({onGetQuote}) {
 
   const getQuote = () => {
     onGetQuote({type: project.label, summary: summaryLines.join("\n")});
-    document.getElementById("contact")?.scrollIntoView({behavior: "smooth"});
+    // Changing the hash closes the calculator popup and jumps to the form.
+    window.location.hash = "contact";
   };
 
   // Step numbers shift when the pages step is hidden.
@@ -447,6 +448,11 @@ export default function Calculator({onGetQuote}) {
       {/* Phones & tablets: keeps the live price in view while choosing. */}
       <a
         href="#estimate"
+        onClick={e => {
+          // Scroll inside the popup instead of changing the hash (which would close it).
+          e.preventDefault();
+          cardRef.current?.scrollIntoView({behavior: "smooth", block: "start"});
+        }}
         className={`estimate-bar ${showBar ? "is-visible" : ""}`}
         aria-hidden={!showBar}
         tabIndex={showBar ? 0 : -1}

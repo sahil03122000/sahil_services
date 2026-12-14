@@ -123,7 +123,7 @@ export default function Contact({prefill}) {
     <section className="section section--contact" id="contact" aria-labelledby="contact-title">
       <div className="container contact">
         <Reveal className="contact__intro">
-          <p className="eyebrow eyebrow--light">Free quote</p>
+          <p className="eyebrow">Free quote</p>
           <h2 id="contact-title" className="section-title">
             Let's build something <em>your customers love</em>
           </h2>
