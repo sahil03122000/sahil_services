@@ -4,12 +4,13 @@ import {whatsappUrl} from "../config";
 
 export default function WhatsAppFab() {
   // Hidden at the top (the hero has its own button) and over the pricing
-  // cards and contact form, so it never covers their buttons.
+  // cards, FAQ and contact form, so it never covers their buttons.
   const [hidden, setHidden] = useState(true);
 
   useEffect(() => {
-    // Sections whose own buttons already open WhatsApp.
-    const zones = ["plans", "contact"].map(id => document.getElementById(id)).filter(Boolean);
+    // Sections whose own buttons already open WhatsApp, and the FAQ, where
+    // the button would sit on top of the question arrows.
+    const zones = ["plans", "faq", "contact"].map(id => document.getElementById(id)).filter(Boolean);
     const inZone = new Set();
     let atTop = window.scrollY < 400;
     const update = () => setHidden(atTop || inZone.size > 0);

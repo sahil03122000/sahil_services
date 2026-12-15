@@ -1,5 +1,5 @@
-import React from "react";
-import {ArrowRight, Check, ShieldCheck} from "lucide-react";
+import React, {useState} from "react";
+import {ArrowRight, Check, ChevronDown, ShieldCheck} from "lucide-react";
 import WhatsAppIcon from "./WhatsAppIcon";
 import {PLANS, whatsappUrl} from "../config";
 import {Reveal} from "../hooks/useReveal";
@@ -32,6 +32,8 @@ function Features({items}) {
 }
 
 export default function Plans() {
+  // Care plans only matter after launch, so they stay folded until asked for.
+  const [showCare, setShowCare] = useState(false);
   return (
     <section className="section section--plans" id="plans" aria-labelledby="plans-title">
       <div className="container">
@@ -95,8 +97,15 @@ export default function Plans() {
             Optional monthly support once your free 3 months end. No plan? Each
             change is {PLANS.perChange}.
           </p>
+          {!showCare && (
+            <button type="button" className="plans__care-toggle" onClick={() => setShowCare(true)}>
+              See care plans, from {inr(Math.min(...PLANS.care.map(c => c.price)))}/month
+              <ChevronDown size={18} aria-hidden="true" />
+            </button>
+          )}
         </Reveal>
 
+        {showCare && (
         <div className="plans plans--care">
           {PLANS.care.map((plan, i) => (
             <Reveal key={plan.id} delay={i * 90} className={`plan plan--care ${plan.popular ? "plan--popular" : ""}`}>
@@ -120,6 +129,7 @@ export default function Plans() {
             </Reveal>
           ))}
         </div>
+        )}
 
         <Reveal className="plans__terms">
           <ShieldCheck size={18} aria-hidden="true" />

@@ -1970,3 +1970,20 @@ body.popup-open { overflow: hidden; }
 
 .faq__more { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin-top: 6px; padding: 14px; border: 1px dashed var(--line-2); border-radius: 16px; background: transparent; color: var(--ink-2); font: inherit; font-weight: 700; cursor: pointer; transition: background-color 0.2s, border-color 0.2s; }
 .faq__more:hover { background: #fff; border-color: var(--ink); }
+
+/* Care plans fold behind a button */
+.plans__care-toggle { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; padding: 12px 20px; border: 1.5px solid var(--line-2); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; transition: border-color 0.2s; }
+.plans__care-toggle:hover { border-color: var(--ink); }
+
+/* Phones: keep the review card clear of the screenshots, and trim extras */
+@media (max-width: 599px) {
+  .hx__visual { height: 470px; }
+  .hx-shot--side { bottom: 27%; }
+  .hx-review { top: auto; left: auto; right: 0; bottom: 0; }
+  /* Service chips repeat the card text; keep them only on the main card */
+  .sv__card:not(.sv__card--build) .sv__items { display: none; }
+  .sv__card { padding: 24px; }
+  .reel__tech { display: none; }
+  .ab__facts small { display: none; }
+  .ab__facts { gap: 12px; }
+}
