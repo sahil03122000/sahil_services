@@ -76,7 +76,10 @@ export default function Calculator({onGetQuote}) {
   const project = PRICING.projects.find(p => p.id === projectId);
   const design = PRICING.design.find(d => d.id === designId);
   const speed = PRICING.speed.find(s => s.id === speedId);
-  const availableFeatures = PRICING.features.filter(f => !(project.noSite && f.siteOnly));
+  const availableFeatures = PRICING.features.filter(
+    f => !(project.noSite && f.siteOnly) && !project.includes?.includes(f.id)
+  );
+  const includedFeatures = PRICING.features.filter(f => project.includes?.includes(f.id));
 
   const result = useMemo(() => {
     const extraPages = project.pages ? Math.max(0, pages - project.includedPages) : 0;
@@ -91,8 +94,9 @@ export default function Calculator({onGetQuote}) {
       extraPages,
       chosen,
       chosenMonthly,
-      low: roundTo500(total * PRICING.rangeLow),
-      high: roundTo500(total * PRICING.rangeHigh),
+      // A fixed-price package shows one exact price instead of a range.
+      low: project.fixed ? Math.round(total) : roundTo500(total * PRICING.rangeLow),
+      high: project.fixed ? Math.round(total) : roundTo500(total * PRICING.rangeHigh),
       perMonth: chosenMonthly.reduce((sum, m) => sum + m.price, 0)
     };
     // availableFeatures is derived from project
@@ -131,7 +135,8 @@ export default function Calculator({onGetQuote}) {
     return () => document.body.classList.remove("estimate-bar-open");
   }, [showBar]);
 
-  const oneTimeText = result.high > 0 ? `${inr(result.low)} – ${inr(result.high)}` : "—";
+  const oneTimeText =
+    result.high <= 0 ? "—" : result.low === result.high ? inr(result.high) : `${inr(result.low)} – ${inr(result.high)}`;
   const summaryLines = [
     `Project: ${project.label}`,
     ...(project.pages ? [`Pages: ${pages}`] : []),
@@ -349,7 +354,13 @@ export default function Calculator({onGetQuote}) {
               <div aria-hidden="true">
                 {result.high > 0 && (
                   <p className="estimate__price">
-                    <b>{inr(low)}</b> <span>–</span> <b>{inr(high)}</b>
+                    {result.low === result.high ? (
+                      <b>{inr(high)}</b>
+                    ) : (
+                      <>
+                        <b>{inr(low)}</b> <span>–</span> <b>{inr(high)}</b>
+                      </>
+                    )}
                     <small>one-time</small>
                   </p>
                 )}
@@ -415,7 +426,7 @@ export default function Calculator({onGetQuote}) {
               <div className="estimate__included">
                 <p>Always included</p>
                 <ul>
-                  {PRICING.included.map(item => (
+                  {[...PRICING.included, ...includedFeatures.map(f => f.label), ...(project.fixed ? ["3 months of free support"] : [])].map(item => (
                     <li key={item}>
                       <Check size={14} strokeWidth={3} aria-hidden="true" /> {item}
                     </li>

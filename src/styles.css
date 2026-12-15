@@ -1680,19 +1680,14 @@ body { background: var(--bg); color: var(--ink); }
 @media (max-width: 599px) { .hx-review { right: 0; top: 34%; max-width: 170px; padding: 10px 12px; } .hx-review p { font-size: 0.82rem; } }
 
 /* Hero motion: content rises in, the collage pieces arrive one by one */
-.hx__copy > * { animation: rise-in 0.8s var(--ease) both; }
-.hx__copy > :nth-child(2) { animation-delay: 0.06s; }
-.hx__copy > :nth-child(3) { animation-delay: 0.14s; }
-.hx__copy > :nth-child(4) { animation-delay: 0.22s; }
-.hx__copy > :nth-child(5) { animation-delay: 0.28s; }
-.hx__copy > :nth-child(6) { animation-delay: 0.34s; }
+/* The hero text shows at once (no fade), so the first screen is never blank. */
 @keyframes rise-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-.hx-shot, .hx-phone, .hx-review { animation: shot-in 1s var(--ease) both; }
-.hx-shot--back { animation-delay: 0.15s; }
-.hx-shot--main { animation-delay: 0.3s; }
-.hx-shot--side { animation-delay: 0.45s; }
-.hx-phone { animation-delay: 0.6s; }
-.hx-review { animation: shot-in 1s var(--ease) 0.8s both, bob 6s ease-in-out 2s infinite; }
+.hx-shot, .hx-phone, .hx-review { animation: shot-in 0.6s var(--ease) both; }
+.hx-shot--main { animation-delay: 0.08s; }
+.hx-shot--side { animation-delay: 0.16s; }
+.hx-phone { animation-delay: 0.24s; }
+.hx-review { animation: shot-in 0.6s var(--ease) 0.3s both, bob 6s ease-in-out 1.5s infinite; }
+@keyframes shot-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
 @keyframes shot-in { from { opacity: 0; transform: translateY(30px) scale(0.97); } to { opacity: 1; transform: none; } }
 
 /* ---------- Work ---------- */
@@ -1972,3 +1967,6 @@ body.popup-open { overflow: hidden; }
   .footer__links { grid-area: links; justify-content: flex-end; }
   .footer__copy { grid-area: copy; align-self: end; text-align: right; }
 }
+
+.faq__more { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin-top: 6px; padding: 14px; border: 1px dashed var(--line-2); border-radius: 16px; background: transparent; color: var(--ink-2); font: inherit; font-weight: 700; cursor: pointer; transition: background-color 0.2s, border-color 0.2s; }
+.faq__more:hover { background: #fff; border-color: var(--ink); }

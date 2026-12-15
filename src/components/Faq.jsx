@@ -54,8 +54,14 @@ const faqs = [
   }
 ];
 
+// Questions shown before "Show more", most-asked first (indexes into faqs).
+const TOP = [0, 4, 6, 5, 7, 11];
+const ordered = [...TOP.map(i => faqs[i]), ...faqs.filter((_, i) => !TOP.includes(i))];
+
 export default function Faq() {
   const [open, setOpen] = useState(0);
+  const [showAll, setShowAll] = useState(false);
+  const shown = showAll ? ordered : ordered.slice(0, TOP.length);
 
   return (
     <section className="section section--tint" id="faq" aria-labelledby="faq-title">
@@ -71,7 +77,7 @@ export default function Faq() {
         </Reveal>
 
         <div className="faq">
-          {faqs.map((item, i) => {
+          {shown.map((item, i) => {
             const isOpen = open === i;
             return (
               <div key={item.q} className={`faq__item ${isOpen ? "is-open" : ""}`}>
@@ -100,6 +106,12 @@ export default function Faq() {
               </div>
             );
           })}
+          {!showAll && (
+            <button type="button" className="faq__more" onClick={() => setShowAll(true)}>
+              Show {ordered.length - TOP.length} more questions
+              <ChevronDown size={18} aria-hidden="true" />
+            </button>
+          )}
         </div>
       </div>
     </section>

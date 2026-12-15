@@ -39,9 +39,13 @@ export const PRICING = {
     {
       id: "website",
       label: "Business website",
-      hint: "Show your services, timings, location & reviews",
-      base: 8000,
+      hint: "The ₹9,999 Complete Website package: up to 5 pages, domain, hosting, SEO & Google listing",
+      // Same as PLANS.packages "Complete Website": a fixed price, not a range.
+      base: 9999,
+      fixed: true,
       includedPages: 5,
+      // Add-ons that are already part of this package (hidden in the list).
+      includes: ["seo", "gbp", "whatsapp", "domain"],
       pages: true,
       days: "7–10 days"
     },
