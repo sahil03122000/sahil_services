@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "deploy": "vite build && gh-pages -d dist"
+    "deploy": "vite build && gh-pages -d dist -r https://sahil03122000@github.com/sahil03122000/sahil_services.git"
   },
   "dependencies": {
     "lucide-react": "^0.460.0",
