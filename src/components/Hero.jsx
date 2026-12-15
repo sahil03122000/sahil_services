@@ -17,7 +17,7 @@ export default function Hero() {
           </p>
 
           <h1 className="hx__title">
-            Websites &amp; apps that bring you <span>more customers.</span>
+            Websites, apps &amp; software that bring you <span>more customers.</span>
           </h1>
 
           <p className="hx__lead">
@@ -40,6 +40,11 @@ export default function Hero() {
             </a>
           </div>
 
+          <a className="hx__soft" href="#software">
+            <span>New</span> Ready software for shops &amp; restaurants, from ₹299/month
+            <ArrowRight size={15} aria-hidden="true" />
+          </a>
+
           <p className="hx__links">
             <a href="#demo">
               See a free demo of your website <ArrowUpRight size={15} aria-hidden="true" />
@@ -51,16 +56,16 @@ export default function Hero() {
 
           <ul className="hx__stats">
             <li>
-              <b><CountUp to={3} delay={300} /></b>
-              <span>client websites live</span>
+              <b><CountUp to={3} delay={300} />+ yrs</b>
+              <span>as a software engineer</span>
             </li>
             <li>
-              <b><CountUp to={4} delay={300} /></b>
+              <b><CountUp to={7} delay={300} /></b>
               <span>software products built</span>
             </li>
             <li>
-              <b><CountUp to={24} delay={300} /> hr</b>
-              <span>reply on WhatsApp</span>
+              <b><CountUp to={7} delay={300} /> days</b>
+              <span>to a live website</span>
             </li>
           </ul>
         </div>

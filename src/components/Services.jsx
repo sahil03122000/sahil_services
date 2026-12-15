@@ -13,8 +13,9 @@ const groups = [
     Icon: Globe,
     title: "Websites, apps & software",
     text: "A fast website that brings enquiries to your WhatsApp, or a full booking system, online store, mobile app or business software.",
-    items: ["Business website", "Online booking & payments", "Online store", "Android & iPhone apps", "Custom software", "Website redesign"],
-    price: "website"
+    items: ["Business website", "Online booking & payments", "Online store", "Android & iPhone apps", "Ready software from ₹299/month", "Website redesign"],
+    price: "website",
+    priceLabel: "₹9,999 once · or ₹999/month"
   },
   {
     id: "grow",
@@ -54,13 +55,13 @@ export default function Services() {
         </Reveal>
 
         <div className="sv__grid">
-          {groups.map(({id, Icon, title, text, items, price}, i) => (
+          {groups.map(({id, Icon, title, text, items, price, priceLabel}, i) => (
             <Reveal as="article" key={id} className={`sv__card sv__card--${id}`} delay={i * 80}>
               <div className="sv__top">
                 <span className="sv__icon" aria-hidden="true">
                   <Icon size={22} />
                 </span>
-                <span className="sv__price">from {inr(priceOf(price))}</span>
+                <span className="sv__price">{priceLabel ?? `from ${inr(priceOf(price))}`}</span>
               </div>
               <h3>{title}</h3>
               <p>{text}</p>

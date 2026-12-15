@@ -3,15 +3,16 @@ import WhatsAppIcon from "./WhatsAppIcon";
 import {whatsappUrl} from "../config";
 
 export default function WhatsAppFab() {
-  // Hidden at the top (the hero has its own button) and over the contact
-  // form, so it never covers the form's buttons.
+  // Hidden at the top (the hero has its own button) and over the pricing
+  // cards and contact form, so it never covers their buttons.
   const [hidden, setHidden] = useState(true);
 
   useEffect(() => {
-    const contact = document.getElementById("contact");
+    // Sections whose own buttons already open WhatsApp.
+    const zones = ["plans", "contact"].map(id => document.getElementById(id)).filter(Boolean);
+    const inZone = new Set();
     let atTop = window.scrollY < 400;
-    let onContact = false;
-    const update = () => setHidden(atTop || onContact);
+    const update = () => setHidden(atTop || inZone.size > 0);
     const onScroll = () => {
       const next = window.scrollY < 400;
       if (next !== atTop) {
@@ -20,12 +21,12 @@ export default function WhatsAppFab() {
       }
     };
     let io;
-    if (contact && "IntersectionObserver" in window) {
-      io = new IntersectionObserver(([e]) => {
-        onContact = e.isIntersecting;
+    if (zones.length && "IntersectionObserver" in window) {
+      io = new IntersectionObserver(entries => {
+        entries.forEach(e => (e.isIntersecting ? inZone.add(e.target) : inZone.delete(e.target)));
         update();
       }, {rootMargin: "0px 0px -30% 0px"});
-      io.observe(contact);
+      zones.forEach(z => io.observe(z));
     }
     update();
     window.addEventListener("scroll", onScroll, {passive: true});

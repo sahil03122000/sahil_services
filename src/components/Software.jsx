@@ -1,5 +1,6 @@
 import React, {useEffect, useRef, useState} from "react";
-import {ArrowUpRight, Check, ChevronLeft, ChevronRight, Pause, Play} from "lucide-react";
+import {Check, ChevronLeft, ChevronRight, Pause, Play} from "lucide-react";
+import {MOCKS} from "./SoftwareMocks";
 import {whatsappUrl} from "../config";
 import {Reveal} from "../hooks/useReveal";
 
@@ -8,9 +9,11 @@ const shot = name => `${import.meta.env.BASE_URL}assets/software/${name}`;
 // How long each screenshot stays on screen in the demo reel (ms).
 const SLIDE_MS = 4000;
 
-/* Software built so far. Each slide is a real screenshot of the product.
+/* Software built so far, each offered on a monthly plan (`price`).
+   A slide is a screenshot (`src`) or a drawn screen (`mock`, see SoftwareMocks).
    `frame`: "phone" draws a phone around it, "browser" a browser window,
-   "raw" shows the image as it is (it already has its own frame). */
+   "raw" shows the image as it is (it already has its own frame).
+   No product links to its live app. */
 const products = [
   {
     id: "photodundo",
@@ -24,8 +27,8 @@ const products = [
       "Themes for shaadi, haldi, birthday",
       "HD photo sales by UPI"
     ],
-    tech: ["Next.js", "Supabase", "Face match", "Razorpay"],
-    link: {label: "Open PhotoDundo", url: "https://photodundo.netlify.app/"},
+    tech: ["Face match", "UPI payments", "Works on any phone"],
+    price: {amount: "₹1,999", per: "/month", note: "or ₹1,499 for a single event"},
     slides: [
       {src: "photodundo-home.jpg", frame: "phone", alt: "PhotoDundo home page: every guest gets their photos from one selfie"},
       {src: "photodundo-guest.jpg", frame: "phone", alt: "Guest page of a wedding event with a Selfie lo button and photo albums"},
@@ -44,7 +47,8 @@ const products = [
       "Voice alerts for new orders",
       "Many restaurants from one panel"
     ],
-    tech: ["React", "Node.js", "Live updates"],
+    tech: ["Live orders", "UPI & cash", "Many branches"],
+    price: {amount: "₹999", per: "/month", note: "per restaurant, all screens included"},
     slides: [
       {src: "restro-menu.jpg", frame: "phone", alt: "Restro QR guest menu with dishes, prices and spice levels"},
       {src: "restro-dashboard.jpg", frame: "browser", domain: "Owner dashboard", alt: "Restro QR owner dashboard with today's orders, tables and waiters"},
@@ -64,9 +68,67 @@ const products = [
       "GST bills & reports"
     ],
     tech: ["Works offline", "Barcode", "WhatsApp bills"],
+    price: {amount: "₹499", per: "/month", note: "per shop, unlimited bills"},
     slides: [
       {src: "dukaan-billing.jpg", frame: "browser", domain: "Naya bill", alt: "Dukaan Manager billing screen with items, GST and total"},
       {src: "dukaan-inventory.jpg", frame: "browser", domain: "Inventory", alt: "Dukaan Manager inventory with stock, prices and expiry dates"}
+    ]
+  },
+  {
+    id: "docs",
+    name: "Chat with Documents",
+    kind: "AI for your files",
+    tone: "#7c3aed",
+    text: "Upload your PDFs (rules, agreements, price lists, manuals) and ask questions in Hindi or English. Every answer shows the file and page it came from, and if the answer is not in your documents it says so instead of guessing.",
+    points: [
+      "Answers with file & page shown",
+      "Never makes up an answer",
+      "Hindi & English questions",
+      "Private login for your team"
+    ],
+    tech: ["AI answers", "PDF upload", "Team logins"],
+    price: {amount: "₹799", per: "/month", note: "for your team, up to 100 documents"},
+    slides: [
+      {mock: "docs-chat", frame: "browser", domain: "Chat with your documents", alt: "Chat with Documents: an answer about a rent agreement with the page it came from"},
+      {mock: "docs-search", frame: "browser", domain: "Search", alt: "Chat with Documents: a search answer quoting the exact line from the PDF"}
+    ]
+  },
+  {
+    id: "scaniq",
+    name: "ScanIQ",
+    kind: "Parcel scan & daily entries",
+    tone: "#0e7490",
+    text: "A phone app for parcel, courier and repair counters. Scan the tracking barcode, pick the model, enter the amount, and the day's entries and total are ready. Search any old entry by tracking ID.",
+    points: [
+      "Scans all common barcodes",
+      "Today's entries & total amount",
+      "Search history by tracking ID",
+      "Manual entry if a code won't scan"
+    ],
+    tech: ["Android & iPhone", "Barcode scan", "Daily totals"],
+    price: {amount: "₹399", per: "/month", note: "per counter, unlimited scans"},
+    slides: [
+      {mock: "scan-scanner", frame: "phone", alt: "ScanIQ barcode scanner screen"},
+      {mock: "scan-today", frame: "phone", alt: "ScanIQ today's entries with models, tracking IDs and total amount"}
+    ]
+  },
+  {
+    id: "max",
+    name: "Max",
+    kind: "Hinglish voice assistant",
+    tone: "#c2410c",
+    text: "Say \u201cHello Max\u201d and talk in Hinglish. Max makes calls, sets alarms, plays songs on YouTube and remembers what you tell it, all hands-free on an Android phone.",
+    points: [
+      "Wakes up on \u201cHello Max\u201d",
+      "Calls, SMS, alarms & YouTube",
+      "Remembers what you tell it",
+      "Natural Hindi-English voice"
+    ],
+    tech: ["Android", "Voice", "AI memory"],
+    price: {amount: "₹299", per: "/month", note: "per phone"},
+    slides: [
+      {mock: "max-listen", frame: "phone", alt: "Max listening after Hello Max"},
+      {mock: "max-chat", frame: "phone", alt: "Max placing a call to Papa and setting a 6 AM alarm"}
     ]
   },
   {
@@ -81,7 +143,8 @@ const products = [
       "Razorpay payments & OTP login",
       "Live map of field staff"
     ],
-    tech: ["React Native", "Android & iPhone", "Hindi & English"],
+    tech: ["Android & iPhone", "Payments", "Hindi & English"],
+    price: {amount: "₹2,999", per: "/month", note: "your own booking app like this, from"},
     slides: [
       {src: "ziclo-splash.png", frame: "raw", alt: "Ziclo app start screen"},
       {src: "ziclo-login.png", frame: "raw", alt: "Ziclo login screen with email, OTP login and register"},
@@ -94,7 +157,12 @@ const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 function Slide({slide, active}) {
-  const img = (
+  const Mock = slide.mock && MOCKS[slide.mock];
+  const img = Mock ? (
+    <div className="reel-mock" role="img" aria-label={active ? slide.alt : undefined}>
+      <Mock />
+    </div>
+  ) : (
     <img src={shot(slide.src)} alt={active ? slide.alt : ""} loading="lazy" decoding="async" />
   );
   return (
@@ -185,11 +253,12 @@ export default function Software() {
             Real products, <em>already working</em>
           </h2>
           <p className="section-lead">
-            Apps and business software I have designed and built from scratch. Press play to
-            watch the demo reel, or pick a product to see its screens.
+            Apps and business software I have designed and built. Use any of them for your
+            business on a simple monthly plan: free setup and the first 7 days free.
           </p>
         </Reveal>
 
+        <p className="sw-hint">{products.length} products · tap one to see it</p>
         <div className="sw-tabs" role="tablist" aria-label="Software">
           {products.map((item, i) => (
             <button
@@ -207,6 +276,10 @@ export default function Software() {
             >
               <span className="sw-tab__name">{item.name}</span>
               <span className="sw-tab__kind">{item.kind}</span>
+              <span className="sw-tab__price">
+                {item.price.amount}
+                {item.price.per}
+              </span>
             </button>
           ))}
         </div>
@@ -228,7 +301,7 @@ export default function Software() {
           >
             <div className="reel__progress" aria-hidden="true">
               {product.slides.map((slide, i) => (
-                <span key={slide.src} className={i < s ? "is-done" : ""}>
+                <span key={slide.src || slide.mock} className={i < s ? "is-done" : ""}>
                   {i === s && (
                     <b
                       key={`${p}-${s}`}
@@ -242,7 +315,7 @@ export default function Software() {
 
             <div className="reel__slides" aria-live={running ? "off" : "polite"}>
               {product.slides.map((slide, i) => (
-                <Slide key={slide.src} slide={slide} active={i === s} />
+                <Slide key={slide.src || slide.mock} slide={slide} active={i === s} />
               ))}
             </div>
 
@@ -284,23 +357,58 @@ export default function Software() {
                 <li key={t}>{t}</li>
               ))}
             </ul>
+            <div className="reel__price">
+              <p>
+                <b>{product.price.amount}</b>
+                <span>{product.price.per}</span>
+              </p>
+              <small>{product.price.note}</small>
+              <ul>
+                <li>7 days free</li>
+                <li>Free setup</li>
+                <li>Updates included</li>
+              </ul>
+            </div>
             <div className="reel__actions">
               <a
                 className="btn btn--whatsapp"
-                href={whatsappUrl(`Hi Sahil, I saw ${product.name} on your website. I want software like this for my business.`)}
+                href={whatsappUrl(`Hi Sahil, I saw ${product.name} on your website. I'd like to start the 7-day free trial (${product.price.amount}${product.price.per}).`)}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                I want software like this
+                Start 7-day free trial
               </a>
-              {product.link && (
-                <a className="link link--light" href={product.link.url} target="_blank" rel="noopener noreferrer">
-                  {product.link.label} <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
-              )}
+              <a
+                className="link link--light"
+                href={whatsappUrl(`Hi Sahil, can you show me a demo of ${product.name}?`)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ask for a live demo
+              </a>
             </div>
           </div>
         </div>
+
+        <Reveal className="sw-terms">
+          <h3>How the monthly plans work</h3>
+          <ul>
+            <li>
+              <b>7 days free.</b> I set it up for you at no cost. Pay only if you want to keep it.
+            </li>
+            <li>
+              <b>Pay monthly by UPI.</b> Minimum 3 months, then cancel anytime with a WhatsApp message.
+            </li>
+            <li>
+              <b>Your data is yours.</b> Bills, entries and documents stay private, and you get a full
+              export (Excel / PDF) whenever you ask or if you cancel.
+            </li>
+            <li>
+              <b>Updates & support included.</b> Fixes and new features at no extra cost. Your own
+              logo and name on request.
+            </li>
+          </ul>
+        </Reveal>
       </div>
     </section>
   );
